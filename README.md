@@ -61,3 +61,7 @@ Interactive API page: http://localhost:8000/docs
 | Experiment | recall@5 | MRR | Faithfulness |
 |---|---|---|---|
 | Baseline | TBD | TBD | TBD |
+
+**Faithfulness** = share of answers (excluding refusals) where an LLM judge found every claim supported by
+the retrieved passages. It is not the same as correctness. The judge is checked against my own labels
+on Day 13; until then this number is provisional.

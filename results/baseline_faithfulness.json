@@ -1,0 +1,73 @@
+{
+  "judge_versions": [
+    "judge_v1"
+  ],
+  "overall": {
+    "answers": 50,
+    "refused": 10,
+    "judged": 40,
+    "faithful": 38,
+    "unparsed": 0,
+    "pending": 0,
+    "faithfulness": 0.95
+  },
+  "by_type": {
+    "multi_chunk": {
+      "answers": 7,
+      "refused": 1,
+      "judged": 6,
+      "faithful": 6,
+      "unparsed": 0,
+      "pending": 0,
+      "faithfulness": 1.0
+    },
+    "paraphrase": {
+      "answers": 10,
+      "refused": 2,
+      "judged": 8,
+      "faithful": 8,
+      "unparsed": 0,
+      "pending": 0,
+      "faithfulness": 1.0
+    },
+    "single_fact": {
+      "answers": 17,
+      "refused": 1,
+      "judged": 16,
+      "faithful": 15,
+      "unparsed": 0,
+      "pending": 0,
+      "faithfulness": 0.9375
+    },
+    "tricky": {
+      "answers": 10,
+      "refused": 0,
+      "judged": 10,
+      "faithful": 9,
+      "unparsed": 0,
+      "pending": 0,
+      "faithfulness": 0.9
+    },
+    "unanswerable": {
+      "answers": 6,
+      "refused": 6,
+      "judged": 0,
+      "faithful": 0,
+      "unparsed": 0,
+      "pending": 0,
+      "faithfulness": null
+    }
+  },
+  "refusals": {
+    "refused_on_unanswerable": 6,
+    "unanswerable_total": 6,
+    "refused_on_answerable": 4,
+    "answerable_total": 44
+  },
+  "tokens": {
+    "answer_input": 159358,
+    "answer_output": 4458,
+    "judge_input": 135263,
+    "judge_output": 3832
+  }
+}

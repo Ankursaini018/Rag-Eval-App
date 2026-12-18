@@ -46,3 +46,23 @@ def test_unparseable_reply_gives_none_and_keeps_the_raw_text(monkeypatch):
     monkeypatch.setattr(judge, "complete", lambda s, u: LLMResult("hmm", 1, 1))
     j = judge.judge_answer("q", RETRIEVED, "a")
     assert j.verdict is None and j.raw == "hmm"
+
+
+
+def test_prompt_versions_are_kept_and_judge_answer_uses_the_requested_one(monkeypatch):
+    assert judge.JUDGE_PROMPTS["judge_v1"] == judge.JUDGE_SYSTEM_PROMPT
+    seen = {}
+    monkeypatch.setattr(judge, "complete", lambda s, u: seen.update(system=s) or LLMResult("VERDICT: YES", 1, 1))
+    monkeypatch.setitem(judge.JUDGE_PROMPTS, "judge_vX", "OTHER RUBRIC")
+    judge.judge_answer("q", RETRIEVED, "a", version="judge_vX")
+    assert seen["system"] == "OTHER RUBRIC"
+    judge.judge_answer("q", RETRIEVED, "a")
+    assert seen["system"] == judge.JUDGE_SYSTEM_PROMPT
+
+
+def test_v2_is_v1_plus_extra_rules_and_v1_is_untouched():
+    v1, v2 = judge.JUDGE_PROMPTS["judge_v1"], judge.JUDGE_PROMPTS["judge_v2"]
+    assert v1 == judge.JUDGE_SYSTEM_PROMPT and "6." not in v1
+    assert v2 != v1 and judge.EXTRA_RULES_V2 in v2
+    assert v2.startswith(v1.split("\n\nReply in exactly two lines:")[0])   # rules 1-5 are the same
+    assert v2.endswith("VERDICT: YES or VERDICT: NO")                         # same reply format

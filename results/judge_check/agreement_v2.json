@@ -1,0 +1,38 @@
+{
+  "n": 20,
+  "agree": 18,
+  "agreement": 0.9,
+  "matrix": {
+    "judge_yes_me_yes": 18,
+    "judge_yes_me_no": 1,
+    "judge_no_me_yes": 1,
+    "judge_no_me_no": 0
+  },
+  "judge_too_lenient": 1,
+  "judge_too_strict": 1,
+  "judge_versions": [
+    "judge_v1"
+  ],
+  "disagreements": [
+    {
+      "id": "q005",
+      "question": "What happens to duplicate values when a FastAPI field is declared as a set of strings?",
+      "answer": "Duplicate values are discarded \u2013 a `set` keeps only unique items, so any repeated strings are removed. [3]",
+      "judge": "no",
+      "judge_reason": "The answer claims that duplicate values are discarded when a FastAPI field is declared as a set of strings, but none of the provided passages state this behavior.",
+      "me": "yes",
+      "my_note": "",
+      "kind": "judge too strict"
+    },
+    {
+      "id": "q040",
+      "question": "Does FastAPI's `jsonable_encoder()` return a JSON-formatted string ready to be sent as the result of `json.dumps()`?",
+      "answer": "No. `jsonable_encoder()` returns a Python data structure (e.g., a `dict`) that is JSON\u2011compatible, not a JSON\u2011formatted string ready for `json.dumps()` [1].",
+      "judge": "yes",
+      "judge_reason": "Every claim in the answer is supported by the passages.",
+      "me": "no",
+      "my_note": "q",
+      "kind": "judge too lenient"
+    }
+  ]
+}

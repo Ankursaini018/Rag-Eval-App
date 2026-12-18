@@ -25,6 +25,17 @@ Reply in exactly two lines:
 REASON: <one sentence: name the unsupported claim, or say that every claim is supported>
 VERDICT: YES or VERDICT: NO"""
 
+# judge_v2 = judge_v1 plus the extra rules below (rules 1-5 above are untouched, so the diff is explicit).
+# Keep only the rules that fix flaws you actually saw in docs/judge_flaws.md, and number them 6, 7, ...
+EXTRA_RULES_V2 = """6. Every number, name, default value, version and unit in the answer must appear in the passages. If the answer gives one that does not, answer NO.
+7. If the answer adds explanation, examples or advice that the passages do not contain, answer NO, even if it is correct and helpful."""
+
+JUDGE_SYSTEM_PROMPT_V2 = JUDGE_SYSTEM_PROMPT.replace(
+    "\n\nReply in exactly two lines:", "\n" + EXTRA_RULES_V2 + "\n\nReply in exactly two lines:")
+
+# Every prompt version stays in this table forever, so an old result file can always be reproduced.
+JUDGE_PROMPTS = {"judge_v1": JUDGE_SYSTEM_PROMPT, "judge_v2": JUDGE_SYSTEM_PROMPT_V2}
+
 
 @dataclass
 class Judgment:
@@ -53,8 +64,8 @@ def parse_verdict(text: str) -> tuple[bool | None, str]:
     return verdict, reason.group(1).strip() if reason else ""
 
 
-def judge_answer(question: str, retrieved: list[dict], answer: str) -> Judgment:
+def judge_answer(question: str, retrieved: list[dict], answer: str, version: str = JUDGE_VERSION) -> Judgment:
     """Ask the LLM judge about ONE answer. temperature 0 so the same input gives the same verdict."""
-    result = complete(JUDGE_SYSTEM_PROMPT, build_judge_message(question, retrieved, answer))
+    result = complete(JUDGE_PROMPTS[version], build_judge_message(question, retrieved, answer))
     verdict, reason = parse_verdict(result.text)
     return Judgment(verdict, reason, result.text, result.input_tokens, result.output_tokens)

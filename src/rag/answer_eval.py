@@ -49,7 +49,7 @@ def generate_answers(entries, search_fn, answer_fn, k, model, done_ids=frozenset
     return made
 
 
-def judge_rows(answer_rows, judge_fn, model, done_ids=frozenset(), on_row=None):
+def judge_rows(answer_rows, judge_fn, model, done_ids=frozenset(), on_row=None, judge_version=JUDGE_VERSION):
     """Judge every answer that is not a refusal. A refusal makes no claims, so there is nothing to check."""
     made = []
     for a in answer_rows:

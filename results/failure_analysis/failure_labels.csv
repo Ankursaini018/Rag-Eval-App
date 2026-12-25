@@ -1,5 +1,5 @@
 id,type,flags,suggested,bucket,note
-q004,single_fact,retrieval_miss;over_refusal,ranking_low,,
+q004,single_fact,retrieval_miss;over_refusal,ranking_low,ranking_low,"gold page (body multiple params) at rank 9, top 5 are other parameter pages; refusal was correct for those passages"
 q005,single_fact,retrieval_miss;unfaithful,ranking_low,,
 q012,multi_chunk,retrieval_miss,ranking_low,,
 q014,multi_chunk,retrieval_miss,retrieval_miss,,

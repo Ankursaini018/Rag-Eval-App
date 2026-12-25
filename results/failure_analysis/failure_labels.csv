@@ -1,0 +1,10 @@
+id,type,flags,suggested,bucket,note
+q004,single_fact,retrieval_miss;over_refusal,ranking_low,,
+q005,single_fact,retrieval_miss;unfaithful,ranking_low,,
+q012,multi_chunk,retrieval_miss,ranking_low,,
+q014,multi_chunk,retrieval_miss,retrieval_miss,,
+q026,paraphrase,retrieval_miss;over_refusal,retrieval_miss,,
+q030,paraphrase,retrieval_miss;over_refusal,ranking_low,,
+q040,tricky,unfaithful,unfaithful_generation,,
+q046,multi_chunk,retrieval_miss;over_refusal,ranking_low,,
+q047,multi_chunk,retrieval_miss,retrieval_miss,,

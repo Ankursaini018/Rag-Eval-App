@@ -1,10 +1,10 @@
 id,type,flags,suggested,bucket,note
 q004,single_fact,retrieval_miss;over_refusal,ranking_low,ranking_low,"gold page (body multiple params) at rank 9, top 5 are other parameter pages; refusal was correct for those passages"
-q005,single_fact,retrieval_miss;unfaithful,ranking_low,,
-q012,multi_chunk,retrieval_miss,ranking_low,,
-q014,multi_chunk,retrieval_miss,retrieval_miss,,
-q026,paraphrase,retrieval_miss;over_refusal,retrieval_miss,,
-q030,paraphrase,retrieval_miss;over_refusal,ranking_low,,
-q040,tricky,unfaithful,unfaithful_generation,,
-q046,multi_chunk,retrieval_miss;over_refusal,ranking_low,,
-q047,multi_chunk,retrieval_miss,retrieval_miss,,
+q005,single_fact,retrieval_miss;unfaithful,ranking_low,ranking_low,"gold page body-nested-models p1 at rank 6, just outside top 5; top 5 are unrelated pages so the model answered from its own knowledge (judge NO is correct)"
+q012,multi_chunk,retrieval_miss,ranking_low,ranking_low,gold p1 at rank 10 outside top 5; the prefix rule is on p2 (rank 2) and the answer is right but cites p3 instead of p2
+q014,multi_chunk,retrieval_miss,retrieval_miss,retrieval_miss,"gold p2 (the recap list: jsonable_encoder, save to DB, return, input still validated) is not in the top 10; answer is faithful to p1 but misses those steps"
+q026,paraphrase,retrieval_miss;over_refusal,retrieval_miss,retrieval_miss,"gold extra-models p1 (the .model_dump() explanation) is not in the top 10; top 5 are unrelated, so the app correctly refused"
+q030,paraphrase,retrieval_miss;over_refusal,ranking_low,ranking_low,"gold query-param-models p1 is at rank 8, outside top 5; top 5 are generic query/body pages so the app refused (correctly given what it saw)"
+q040,tricky,unfaithful,unfaithful_generation,judge_error,"answer says No and says it returns a dict, exactly what encoder p1 states; the judge's NO misread the question's wording and is wrong"
+q046,multi_chunk,retrieval_miss;over_refusal,ranking_low,ranking_low,"the answer is on gold p2 (Attributes with lists of submodels), which is at rank 9, outside top 5; p1 at rank 1 only covers lists of strings, so the refusal was correct"
+q047,multi_chunk,retrieval_miss,retrieval_miss,retrieval_miss,"gold p2 (lists of submodels) is not in the top 10; the model stretched the multiple-body-params page into a wrong answer about a top-level collection, and the judge was too lenient"

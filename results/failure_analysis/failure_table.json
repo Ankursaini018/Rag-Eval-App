@@ -1,0 +1,40 @@
+{
+  "questions": 50,
+  "failures": 9,
+  "by_bucket": {
+    "retrieval_miss": 3,
+    "ranking_low": 5,
+    "chunking": 0,
+    "parsing": 0,
+    "unfaithful_generation": 0,
+    "incomplete_or_wrong_answer": 0,
+    "refusal_error": 0,
+    "bad_question_or_gold": 0,
+    "judge_error": 1
+  },
+  "by_bucket_and_type": {
+    "judge_error|tricky": 1,
+    "ranking_low|multi_chunk": 2,
+    "ranking_low|paraphrase": 1,
+    "ranking_low|single_fact": 2,
+    "retrieval_miss|multi_chunk": 2,
+    "retrieval_miss|paraphrase": 1
+  },
+  "ids_by_bucket": {
+    "retrieval_miss": [
+      "q014",
+      "q026",
+      "q047"
+    ],
+    "ranking_low": [
+      "q004",
+      "q005",
+      "q012",
+      "q030",
+      "q046"
+    ],
+    "judge_error": [
+      "q040"
+    ]
+  }
+}
